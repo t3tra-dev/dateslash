@@ -1,0 +1,33 @@
+module DateSlash
+  VERSION: String
+  YEAR_RANGE: Range[Integer]
+  MONTH_RANGE: Range[Integer]
+  DAY_RANGE: Range[Integer]
+
+  class DivisionValue < Numeric
+    def initialize: (Numeric quotient) -> void
+    def ==: (untyped other) -> bool
+    def <=>: (untyped other) -> Integer?
+    def coerce: (Numeric other) -> [Numeric, Numeric]
+    def inspect: () -> String
+    def to_s: () -> String
+    def to_i: () -> Integer
+    def to_int: () -> Integer
+    def to_f: () -> Float
+    def integer?: () -> bool
+  end
+
+  class DivisionResult < DivisionValue
+    def self.wrap: (Numeric quotient) -> Numeric
+    def /: (untyped other) -> Numeric
+  end
+
+  class DatePrefix
+    def initialize: (Integer year, Integer month, Integer quotient) -> void
+    def /: (untyped day) -> (Date | Numeric)
+    def inspect: () -> String
+    def to_s: () -> String
+    def to_i: () -> Integer
+    def to_int: () -> Integer
+  end
+end
